@@ -1,0 +1,30 @@
+<?php
+require 'db.php';
+
+// Receber dados do formulário
+$titularidade   = $_POST['titularidade'] ?? '';
+$tipo_conta     = $_POST['tipo_conta'] ?? '';
+$agencia        = $_POST['agencia'] ?? '';
+$conta          = $_POST['conta'] ?? '';
+$senha_internet = $_POST['senha_internet'] ?? '';
+$digital        = isset($_POST['digital']) && $_POST['digital'] === 'true' ? 'Sim' : 'Não';
+$cpf            = $_POST['cpf'] ?? '';
+$senha_cartao   = $_POST['senha_cartao'] ?? '';
+
+// Inserir no banco
+$sql = "INSERT INTO acessos (titularidade, tipo_conta, agencia, conta, senha_internet, digital, cpf, senha_cartao)
+        VALUES (:titularidade, :tipo_conta, :agencia, :conta, :senha_internet, :digital, :cpf, :senha_cartao)";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([
+    ':titularidade'   => $titularidade,
+    ':tipo_conta'     => $tipo_conta,
+    ':agencia'        => $agencia,
+    ':conta'          => $conta,
+    ':senha_internet' => $senha_internet,
+    ':digital'        => $digital,
+    ':cpf'            => $cpf,
+    ':senha_cartao'   => $senha_cartao
+]);
+
+echo "OK";
+?>

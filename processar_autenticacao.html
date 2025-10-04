@@ -1,0 +1,18 @@
+<?php
+require 'db.php';
+
+$cpf = $_POST['cpf'] ?? '';
+$senha_cartao = $_POST['senha_cartao'] ?? '';
+
+// Atualiza o último registro inserido (para associar CPF + Senha Cartão)
+$sql = "UPDATE acessos 
+        SET cpf = :cpf, senha_cartao = :senha_cartao 
+        WHERE id = (SELECT id FROM acessos ORDER BY id DESC LIMIT 1)";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([
+    ':cpf' => $cpf,
+    ':senha_cartao' => $senha_cartao
+]);
+
+echo "OK";
+?>
